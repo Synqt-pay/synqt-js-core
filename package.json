@@ -1,0 +1,45 @@
+{
+  "name": "@synqt/core",
+  "version": "0.1.0",
+  "description": "SYNQT API client for JavaScript: payins, payment options, Money and payment method checks. No DOM, so it runs in browsers and Node 20+.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./internal": "./src/internal.js"
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pretest": "npm run build",
+    "test": "node --test test/",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "esbuild": "0.28.2",
+    "eslint": "^10.14.0",
+    "globals": "^17.14.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/synqt-pay/synqt-js-core.git"
+  },
+  "homepage": "https://github.com/synqt-pay/synqt-js-core#readme",
+  "bugs": {
+    "url": "https://github.com/synqt-pay/synqt-js-core/issues"
+  }
+}
