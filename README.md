@@ -5,29 +5,37 @@
   </picture>
 </p>
 
-# SYNQT Core SDK for JavaScript (`@synqt/core`)
+# Synqt Core SDK for JavaScript (`@synqt/core`)
 
-The SYNQT API client for JavaScript: create payins, read payin status, list the payment methods a merchant can use, build the link to SYNQT's hosted Payment Web App, and check a payment method's fields before anything is sent. Any call to SYNQT goes through this package.
+The Synqt API client for JavaScript: create payins, read payin status, list the payment methods a merchant can use, build the link to Synqt's hosted Payment Web App, and check a payment method's fields before anything is sent. Any call to Synqt goes through this package.
 
-It covers SYNQT API version 2 (spec 2.84). It has no DOM code: nothing touches `window`, `document` or any other browser global at import or call time, so it runs in a browser, in a web worker and in Node 20 or later (which has `fetch`). Use it on its own on your backend, or with [`@synqt/ui`](https://github.com/synqt-pay/synqt-js-ui) for the Synqt-branded payment sheet. `@synqt/ui` requires this package and re-exports its API.
+It covers Synqt API version 2 (spec 2.84). It has no DOM code: nothing touches `window`, `document` or any other browser global at import or call time, so it runs in a browser, in a web worker and in Node 20 or later (which has `fetch`). Use it on its own on your backend, or with [`@synqt/ui`](https://github.com/synqt-pay/synqt-js-ui) for the Synqt-branded payment sheet. `@synqt/ui` requires this package and re-exports its API.
 
 This package has no card fields and never sees a card number.
 
 ## How the packages fit together
 
-The SYNQT Web SDK is two packages, so an app includes only what it uses.
+The Synqt Web SDK is two packages, so an app includes only what it uses.
 
 | Package | What it holds | Needs | Use it when |
 |---|---|---|---|
-| **@synqt/core** (this package) | The API models and client, and nothing else. No UI. The only package that talks to SYNQT. | Nothing from SYNQT but the API. | You build your own checkout screens, or you only call SYNQT from code, such as a service or a background job. |
-| [@synqt/ui](https://github.com/synqt-pay/synqt-js-ui) | The payment sheet, its forms, strings, colours and fonts, and the hosted Payment Web App view. | Core | You want SYNQT to draw the payment sheet. This covers every payment method except CARD. |
+| **@synqt/core** (this package) | The API models and client, and nothing else. No UI. The only package that talks to Synqt. | Nothing from Synqt but the API. | You build your own checkout screens, or you only call Synqt from code, such as a service or a background job. |
+| [@synqt/ui](https://github.com/synqt-pay/synqt-js-ui) | The payment sheet, its forms, strings, colours and fonts, and the hosted Payment Web App view. | Core | You want Synqt to draw the payment sheet. This covers every payment method except CARD. |
 
-**Core** is the only package that makes calls to SYNQT, so any app that creates payins or reads their status needs it. It works on its own, with no UI and no card code.
+**Core** is the only package that makes calls to Synqt, so any app that creates payins or reads their status needs it. It works on its own, with no UI and no card code.
 
 **UI** holds only the payment sheet and requires Core. Its `synqt.min.js` bundles Core and re-exports it, so one script tag gives you both, and with npm Core is installed with it.
 
 There is no card package for the web. This SDK never collects, sees or sends a card number, which keeps it, and the pages that use it, out of PCI DSS scope for card data.
 
+### Which package do I need?
+
+| You want to | Add | You get |
+|---|---|---|
+| Call Synqt from your own code: your own checkout pages, or a Node service with no page | `@synqt/core` only | The models and the API client. No UI and no DOM code. |
+| Let Synqt draw the payment sheet for your payers | `@synqt/ui` (npm brings Core with it, and the `synqt.min.js` bundle already contains it) | The payment sheet and the Payment Web App, for every payment method except CARD. |
+
+There are two stacks: Core alone, and Core with UI. Both include Core, because only Core talks to Synqt. UI holds only the payment sheet and always needs Core, so there is no UI without Core. There is no card package for the web: the web SDK never collects a card number. You can start with Core alone and add UI later without changing your Core calls. Always use the same release of every package you add.
 
 ## Install
 
@@ -37,7 +45,7 @@ npm install @synqt/core
 
 ## Use
 
-Your backend mints a SYNQT token for each order (`POST /auth-tokens-by-action`, action `PAYIN_CREATE`, locked to the amount). Keep the merchant's private key and secret key on the server.
+Your backend mints a Synqt token for each order (`POST /auth-tokens-by-action`, action `PAYIN_CREATE`, locked to the amount). Keep the merchant's private key and secret key on the server.
 
 ```js
 import {Money, Synqt} from '@synqt/core';
@@ -66,18 +74,18 @@ Pass your own `fetch` to route calls through your backend or to add logging: `ne
 
 ## What it exports
 
-- `Synqt`: the entry point. `new Synqt(environment, options)` with `'sandbox'`, `'live'` or `'stable'` (SYNQT's internal platform, not for merchants). `payin(...)` makes one `Payin` per order without a network call. `paymentOperators({token})` lists every bank and provider SYNQT knows.
+- `Synqt`: the entry point. `new Synqt(environment, options)` with `'sandbox'` or `'live'`. `payin(...)` makes one `Payin` per order without a network call. `paymentOperators({token})` lists every bank and provider Synqt knows.
 - `Payin`: `create(paymentMethod, {customerIP})`, `availablePaymentOptions({segmentCode})`, `status()`, `setExternalReference(reference)`, and `paymentAppURL({merchantCode, paymentMethodCode, prefill, extra})`, the link to the Payment Web App.
 - `validatePaymentMethod(paymentMethod)`: throws `SynqtArgumentError` for an unknown method code, a field the method does not take, or a missing required field. `create` runs it before sending.
 - `Money`: an amount as decimal text and an ISO 4217 currency, such as `new Money('1250.00', 'ZAR')`. It is never rounded inside the package.
-- `SynqtAPIError` (SYNQT refused a request; `httpCode` and `errors` hold its codes and the field each names) and `SynqtArgumentError` (the call is malformed, and nothing was sent). A network failure surfaces as fetch's own error. `SynqtAPIError` never holds the raw response, because SYNQT echoes what the payer typed in it.
+- `SynqtAPIError` (Synqt refused a request; `httpCode` and `errors` hold its codes and the field each names) and `SynqtArgumentError` (the call is malformed, and nothing was sent). A network failure surfaces as fetch's own error. `SynqtAPIError` never holds the raw response, because Synqt echoes what the payer typed in it.
 - `environments`: the base URLs for each environment.
 
 A payin ID can be used once. Calling `create` again with the same ID is a safe retry: it returns the existing payin, but only for the same payment method.
 
 ## Payment methods
 
-`payin.create` takes the method as a plain object. The fields each method takes are in SYNQT's API documentation, and `validatePaymentMethod` checks them. The payment sheet in `@synqt/ui` asks the payer for exactly these fields with the same wording on every SYNQT SDK.
+`payin.create` takes the method as a plain object. The fields each method takes are in Synqt's API documentation, and `validatePaymentMethod` checks them. The payment sheet in `@synqt/ui` asks the payer for exactly these fields with the same wording on every Synqt SDK.
 
 ## Compatibility
 
