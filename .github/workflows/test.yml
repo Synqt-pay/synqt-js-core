@@ -16,6 +16,6 @@ permissions:
 
 jobs:
   test:
-    uses: synqt-pay/synqt-workflows/.github/workflows/javascript.yml@shared-workflows
+    uses: synqt-pay/synqt-workflows/.github/workflows/javascript.yml@main
     with:
       dir: javascript-core
