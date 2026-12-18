@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (Unreleased)
+## 0.3.1 (Unreleased)
 
 First release as its own package. Until now the web SDK was one package, `@synqt/js`, with the API client and the payment sheet together. It is now split: this package (`@synqt/core`) holds the Synqt API client, and `@synqt/ui` holds the payment sheet and requires it.
 

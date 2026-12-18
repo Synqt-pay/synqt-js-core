@@ -1,6 +1,6 @@
 {
   "name": "@synqt/core",
-  "version": "0.1.0",
+  "version": "0.3.1",
   "description": "SYNQT API client for JavaScript: payins, payment options, Money and payment method checks. No DOM, so it runs in browsers and Node 20+.",
   "license": "Apache-2.0",
   "type": "module",
